@@ -109,6 +109,6 @@ output "deployment_summary" {
     service_roles   = [for vm_key, vm_config in var.vm_configurations : vm_config.service_role]
     total_vcpu      = sum([for vm_key, vm_config in var.vm_configurations : vm_config.vcpu])
     total_memory_gb = sum([for vm_key, vm_config in var.vm_configurations : vm_config.memory_gb])
-    total_disk_gb   = sum([for vm_key, vm_config in var.vm_configurations : coalesce(vm_config.root_disk_gb, 50)])
+    total_disk_gb   = sum([for vm_key, vm_config in var.vm_configurations : coalesce(vm_config.root_disk_gb, 150)])
   }
 }
