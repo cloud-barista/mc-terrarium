@@ -76,7 +76,7 @@ variable "vm_configurations" {
     vcpu          = number
     memory_gb     = number
     service_role  = string
-    root_disk_gb  = optional(number, 50)
+    root_disk_gb  = optional(number, 150)
     description   = optional(string, "")
   }))
   description = "VM configurations for migration testbed with service roles"
@@ -86,7 +86,7 @@ variable "vm_configurations" {
       instance_type = "t3.small"
       vcpu          = 2
       memory_gb     = 4
-      root_disk_gb  = 50
+      root_disk_gb  = 150
       service_role  = "nginx"
       description   = "Web Server - Nginx HTTP/HTTPS (:80, :443, :8080)"
     }
@@ -94,7 +94,7 @@ variable "vm_configurations" {
       instance_type = "t3.xlarge"
       vcpu          = 4
       memory_gb     = 16
-      root_disk_gb  = 50
+      root_disk_gb  = 150
       service_role  = "nfs"
       description   = "File Server - NFS Storage (:2049, :111)"
     }
@@ -102,7 +102,7 @@ variable "vm_configurations" {
       instance_type = "t3.large"
       vcpu          = 2
       memory_gb     = 8
-      root_disk_gb  = 50
+      root_disk_gb  = 150
       service_role  = "mariadb"
       description   = "Database Server - MariaDB Primary (:3306)"
     }
@@ -110,7 +110,7 @@ variable "vm_configurations" {
       instance_type = "m5.xlarge"
       vcpu          = 4
       memory_gb     = 16
-      root_disk_gb  = 50
+      root_disk_gb  = 150
       service_role  = "tomcat"
       description   = "Application Server - Apache Tomcat (:8080, :8443)"
     }
@@ -118,7 +118,7 @@ variable "vm_configurations" {
       instance_type = "m5.2xlarge"
       vcpu          = 8
       memory_gb     = 32
-      root_disk_gb  = 50
+      root_disk_gb  = 150
       service_role  = "haproxy"
       description   = "Load Balancer - HAProxy (:80, :443, :9999, :8404)"
     }
@@ -126,7 +126,7 @@ variable "vm_configurations" {
       instance_type = "m5.2xlarge"
       vcpu          = 8
       memory_gb     = 32
-      root_disk_gb  = 50
+      root_disk_gb  = 250
       service_role  = "general"
       description   = "General Purpose / Cloud-Migrator Node"
     }

@@ -24,7 +24,7 @@ vm_configurations = {
     instance_type = "t3.small" # 2 vCPU, 4 GB RAM
     vcpu          = 2
     memory_gb     = 4
-    root_disk_gb  = 50
+    root_disk_gb  = 150
     service_role  = "nginx"
     description   = "Web Server - Nginx HTTP/HTTPS (:80, :443, :8080)"
   }
@@ -34,7 +34,7 @@ vm_configurations = {
     instance_type = "t3.xlarge" # 4 vCPU, 16 GB RAM
     vcpu          = 4
     memory_gb     = 16
-    root_disk_gb  = 50
+    root_disk_gb  = 150
     service_role  = "nfs"
     description   = "File Server - NFS Storage (:2049, :111)"
   }
@@ -44,7 +44,7 @@ vm_configurations = {
     instance_type = "t3.large" # 2 vCPU, 8 GB RAM
     vcpu          = 2
     memory_gb     = 8
-    root_disk_gb  = 50
+    root_disk_gb  = 150
     service_role  = "mariadb"
     description   = "Database Server - MariaDB Primary (:3306)"
   }
@@ -54,7 +54,7 @@ vm_configurations = {
     instance_type = "m5.xlarge" # 4 vCPU, 16 GB RAM
     vcpu          = 4
     memory_gb     = 16
-    root_disk_gb  = 50
+    root_disk_gb  = 150
     service_role  = "tomcat"
     description   = "Application Server - Apache Tomcat (:8080, :8443)"
   }
@@ -64,7 +64,7 @@ vm_configurations = {
     instance_type = "m5.2xlarge" # 8 vCPU, 32 GB RAM
     vcpu          = 8
     memory_gb     = 32
-    root_disk_gb  = 50
+    root_disk_gb  = 150
     service_role  = "haproxy"
     description   = "Load Balancer - HAProxy (:80, :443, :9999, :8404)"
   }
@@ -74,7 +74,7 @@ vm_configurations = {
     instance_type = "m5.2xlarge" # 8 vCPU, 32 GB RAM
     vcpu          = 8
     memory_gb     = 32
-    root_disk_gb  = 50
+    root_disk_gb  = 250
     service_role  = "general"
     description   = "General Purpose / Cloud-Migrator Node"
   }

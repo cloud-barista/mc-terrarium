@@ -18,10 +18,13 @@ This project uses Vault (or OpenBao) to securely manage AWS credentials. You nee
 #### 1. Create Environment Configuration
 
 ```bash
-# Option A: If CM-Beetle is running locally, extract VAULT_ADDR and VAULT_TOKEN directly
+# Option A: If MC-Terrarium is running locally (via `make up`), extract VAULT_ADDR and VAULT_TOKEN directly
+grep -E '^(VAULT_ADDR|VAULT_TOKEN)=' ../../../deployments/docker-compose/.env > .env
+
+# Option B: If CM-Beetle is running locally, extract VAULT_ADDR and VAULT_TOKEN directly
 grep -E '^(VAULT_ADDR|VAULT_TOKEN)=' ../../../../cm-beetle/deployments/docker-compose/.env > .env
 
-# Option B: Copy the example file and edit manually
+# Option C: Copy the example file and edit manually
 cp .env.example .env
 vi .env
 ```

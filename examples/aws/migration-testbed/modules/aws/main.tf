@@ -65,8 +65,17 @@ resource "aws_route" "internet_gateway" {
 
 # Key Pair
 resource "aws_key_pair" "main" {
-  key_name   = "${var.terrarium_id}-key"
-  public_key = tls_private_key.ssh.public_key_openssh
+  key_name_prefix = "${var.terrarium_id}-key-"
+  public_key      = tls_private_key.ssh.public_key_openssh
+
+  tags = merge(var.tags, {
+    Name        = "${var.terrarium_id}-key"
+    Environment = var.terrarium_id
+  })
+
+  lifecycle {
+    create_before_destroy = true
+  }
 }
 
 # Security Group - Single security group for all VMs
@@ -140,7 +149,7 @@ resource "aws_instance" "vms" {
 
   # Root block device configuration
   root_block_device {
-    volume_size           = coalesce(each.value.root_disk_gb, 50)
+    volume_size           = coalesce(each.value.root_disk_gb, 150)
     volume_type           = "gp3"
     delete_on_termination = true
   }
@@ -159,7 +168,7 @@ resource "aws_instance" "vms" {
     Hostname    = each.key
     vCPU        = tostring(each.value.vcpu)
     Memory_GB   = tostring(each.value.memory_gb)
-    RootDisk_GB = tostring(coalesce(each.value.root_disk_gb, 50))
+    RootDisk_GB = tostring(coalesce(each.value.root_disk_gb, 150))
     ServiceRole = each.value.service_role
   })
 }
